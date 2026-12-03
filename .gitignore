@@ -1,0 +1,36 @@
+# Simulation & Waveform artifacts
+*.vcd
+*.fst
+*.vvp
+*.lxt2
+obj_dir/
+simv*
+csrc/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LibreLane / OpenLane run outputs (large generated GDS/DEF/logs)
+librelane/runs/
+runs/
+
+# FPGA vendor build/project outputs
+*.jou
+*.log
+*.str
+*.Xil/
+.Xil/
+xsim.dir/
+db/
+incremental_db/
+output_files/
+simulation/
+impl/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp

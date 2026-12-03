@@ -1,0 +1,36 @@
+{
+  "DESIGN_NAME": "int8_classifier_core",
+  "VERILOG_FILES": [
+    "dir::../src/int8_classifier_core.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_NET": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 45,
+  "PL_TARGET_DENSITY_PCT": 55,
+  "SYNTH_STRATEGY": "DELAY 0",
+  "RUN_LINTER": true,
+  "LINTER_INCLUDE_PDK_MODELS": false,
+  "ERROR_ON_SYNTH_CHECKS": true,
+  "ERROR_ON_MAGIC_DRC": true,
+  "ERROR_ON_LVS_ERROR": true,
+  "pdk::sky130*": {
+    "CLOCK_PERIOD": 10.0,
+    "FP_CORE_UTIL": 45,
+    "PL_TARGET_DENSITY_PCT": 55,
+    "MAX_FANOUT_CONSTRAINT": 10
+  },
+  "pdk::gf180mcu*": {
+    "CLOCK_PERIOD": 20.0,
+    "FP_CORE_UTIL": 40,
+    "PL_TARGET_DENSITY_PCT": 50,
+    "MAX_FANOUT_CONSTRAINT": 8
+  },
+  "pdk::ihp-sg13g2*": {
+    "CLOCK_PERIOD": 10.0,
+    "FP_CORE_UTIL": 45,
+    "PL_TARGET_DENSITY_PCT": 55,
+    "MAX_FANOUT_CONSTRAINT": 10
+  }
+}
