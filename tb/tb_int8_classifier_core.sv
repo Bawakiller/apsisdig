@@ -61,21 +61,21 @@ module tb_int8_classifier_core;
     // Shared 3x3 matrix input buffer used by tasks
     logic signed [DATA_WIDTH-1:0] tx_vec [0:NUM_ELEMENTS-1];
 
-    // FSM state & transition coverage flags (initialized at declaration to avoid MULTIDRIVEN)
-    bit cov_state_idle          = 1'b0;
-    bit cov_state_load_acc      = 1'b0;
-    bit cov_state_relu          = 1'b0;
-    bit cov_state_classify      = 1'b0;
-    bit cov_state_done          = 1'b0;
+    // FSM state & transition coverage flags (`bit` defaults to 0 at time 0)
+    bit cov_state_idle;
+    bit cov_state_load_acc;
+    bit cov_state_relu;
+    bit cov_state_classify;
+    bit cov_state_done;
 
-    bit cov_tr_idle_to_load     = 1'b0;
-    bit cov_tr_load_to_relu     = 1'b0;
-    bit cov_tr_relu_to_classify = 1'b0;
-    bit cov_tr_classify_to_done = 1'b0;
-    bit cov_tr_done_to_load     = 1'b0;
-    bit cov_tr_load_to_idle_rst = 1'b0;
+    bit cov_tr_idle_to_load;
+    bit cov_tr_load_to_relu;
+    bit cov_tr_relu_to_classify;
+    bit cov_tr_classify_to_done;
+    bit cov_tr_done_to_load;
+    bit cov_tr_load_to_idle_rst;
 
-    logic [2:0] prev_state      = ST_IDLE;
+    logic [2:0] prev_state;
 
     // -------------------------------------------------------------------------
     // DUT Instantiation
@@ -339,6 +339,10 @@ module tb_int8_classifier_core;
                     raw_exp
                 );
                 if (scan_rc == 10) begin
+                    check_cond(
+                        raw_exp <= 8'd2,
+                        $sformatf("golden_vec_%02d -> Expected class %0d within valid range [0..2]", vec_count, raw_exp)
+                    );
                     for (idx = 0; idx < NUM_ELEMENTS; idx++) begin
                         tx_vec[idx] = $signed(raw_b[idx]);
                     end
@@ -446,6 +450,13 @@ module tb_int8_classifier_core;
         check_cond(cov_tr_classify_to_done, "FSM transition: CLASSIFY -> DONE");
         check_cond(cov_tr_done_to_load,     "FSM transition: DONE -> LOAD_ACC");
         check_cond(cov_tr_load_to_idle_rst, "FSM transition: LOAD_ACC -> IDLE (reset)");
+
+        $display("[COV] States : IDLE=%0b LOAD_ACC=%0b RELU=%0b CLASSIFY=%0b DONE=%0b",
+                 cov_state_idle, cov_state_load_acc, cov_state_relu,
+                 cov_state_classify, cov_state_done);
+        $display("[COV] Trans  : IDLE->LOAD=%0b LOAD->RELU=%0b RELU->CLS=%0b CLS->DONE=%0b DONE->LOAD=%0b LOAD->IDLE(rst)=%0b",
+                 cov_tr_idle_to_load, cov_tr_load_to_relu, cov_tr_relu_to_classify,
+                 cov_tr_classify_to_done, cov_tr_done_to_load, cov_tr_load_to_idle_rst);
 
         // ---------------------------------------------------------------------
         // Final Report

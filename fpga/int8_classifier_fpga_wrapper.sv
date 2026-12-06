@@ -24,8 +24,8 @@
 `timescale 1ns/1ps
 
 module int8_classifier_fpga_wrapper #(
-    parameter int CLK_FREQ_HZ     = 50_000_000, // Example: 50 MHz board clock
-    parameter int DEBOUNCE_CYCLES = 500_000     // ~10 ms @ 50 MHz (reduce for sim)
+    parameter int CLK_FREQ_HZ     = 50_000_000,       // Example: 50 MHz board clock
+    parameter int DEBOUNCE_CYCLES = CLK_FREQ_HZ / 100 // ~10 ms debounce window (reduce for sim)
 ) (
     // Board Clock & Reset Pins (map in XDC / QSF / SDC)
     input  logic       board_clk,
