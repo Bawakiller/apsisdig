@@ -11,59 +11,64 @@
 | Komponen Rubrik (Bobot) | Status | Ringkasan Bukti / Hasil Saat Ini |
 | :--- | :---: | :--- |
 | **1. Specification & RTL Design (20%)** | **Selesai** | `src/int8_classifier_core.sv` portable (5-state FSM `enum`, pemisahan Control Path & Datapath, bebas *latch*, bebas PLL/pin/SRAM/primitif vendor). Verilator `-Wall` = **0 error / 0 warning**. |
-| **2. Functional Verification (15%)** | **Selesai** | `golden_model.py` (40 vektor) + `tb_int8_classifier_core.sv` diuji dengan Icarus Verilog: **271/271 checks PASS**, **0 FAIL**, cakupan **5/5 state & 6/6 transisi FSM**, `waves.vcd` terbentuk (**75.860 bytes**) & **GTKWave sudah dibuka**. |
-| **3. FPGA Testing / Non-Board (15%)** | **Siap (Non-Board)** | `fpga/int8_classifier_fpga_wrapper.sv` terpisah dari core (Verilator `-Wall` = **0 error / 0 warning**, Icarus compile = **0 error**). Estimasi resource FPGA (`yosys synth_xilinx`) sudah diperoleh. |
-| **4. LibreLane Run & Log Analysis (25%)** | **Siap Dijalankan di Colab** | `librelane/config.json` & notebook `librelane/LibreLane_Colab_INT8_Classifier.ipynb` sudah di-push ke GitHub dan siap dijalankan di Google Colab (`sky130A`) lengkap dengan ekstraktor metrik Yosys, OpenSTA, OpenROAD, DRC/LVS, dan ZIP hasil GDS. |
-| **5. FPGA vs ASIC Comparison (10%)** | **Menunggu Hasil Colab** | Data sisi FPGA (LUT/FF/CARRY4 dari Yosys) sudah ada; tinggal dipasangkan dengan hasil OpenSTA/OpenROAD dari notebook Colab. |
-| **6. Documentation & Presentation (15%)** | **Kerangka Siap** | `docs/spec_dan_arsitektur.md` dan `docs/kerangka_laporan_bab1_7.md` sudah disinkronkan dengan aturan Bab I–VII & format Slide 23–25 (TNR 12pt, 1.5 spasi, margin 4-3-3-3 cm, min. 30 halaman). |
+| **2. Functional Verification (15%)** | **Simulasi Lulus; Tinggal Screenshot** | `golden_model.py` (40 vektor) + `tb_int8_classifier_core.sv` diuji dengan Icarus Verilog: **271/271 checks PASS**, **0 FAIL**, cakupan **5/5 state & 6/6 transisi FSM**, `waves.vcd` tersedia (**75.860 bytes**). Tinggal buka GTKWave langsung dari terminal Anda untuk ambil screenshot. |
+| **3. FPGA Testing / Non-Board (15%)** | **Siap (Non-Board)** | `fpga/int8_classifier_fpga_wrapper.sv` terpisah dari core (Verilator `-Wall` = **0 error / 0 warning**, Icarus compile = **0 error**). Estimasi resource FPGA (`yosys synth_xilinx`) sudah diperoleh. *(Opsional: tambahkan testbench singkat wrapper / atau catatan non-board + estimasi $F_{\max}$).* |
+| **4. LibreLane Run & Log Analysis (25%)** | **Selesai (`sky130A` Clean Signoff!)** | Hasil run Colab tersimpan di `LibreLane results/librelane/runs/colab_sky130/`: **0 Magic DRC**, **0 KLayout DRC**, **0 Netgen LVS** (*Circuits match uniquely*), **0 Antenna**, Setup/Hold **MET** di 9 corner, gambar layout GDS tersedia (`final/render/int8_classifier_core.png` & `layout_preview.png`). |
+| **5. FPGA vs ASIC Comparison (10%)** | **Data Lengkap; Tinggal Susun Tabel & Analisis** | Angka FPGA (`43 FF`, `68 LUT`, `7 CARRY4`) dan ASIC (`sky130A`: `411 stdcells`, `9278.7 um^2`, `134.73 MHz`, `0.454–0.531 mW`) sudah lengkap. |
+| **6. Documentation & Presentation (15%)** | **Tinggal Penulisan Laporan & Slide** | Kerangka Bab I–VII & daftar gambar/tabel wajib tersedia di `docs/kerangka_laporan_bab1_7.md`. |
 
 ---
 
-## 2. Hasil & Angka Terukur (Sudah Diverifikasi Lokal)
+## 2. Rekap Hasil Terukur — Simulasi & Lint (Lokal)
 
-### A. Golden Model & Self-Checking Testbench
-- **Generator (`python tb/golden_model.py`):**
-  - Menghasilkan **40 test vector** (`tb/test_vectors.hex`): **Class 0 = 14**, **Class 1 = 15**, **Class 2 = 11** (termasuk batas tepat `99/100/101`, `499/500/501`, `0`, `-1152`, dan `+1143`).
-- **Linting Verilator (`verilator_bin.exe --lint-only -Wall`):**
-  - `src/int8_classifier_core.sv` $\rightarrow$ **exit 0** (0 warning, 0 error).
-  - `fpga/int8_classifier_fpga_wrapper.sv` $\rightarrow$ **exit 0** (0 warning, 0 error).
-  - `tb/tb_int8_classifier_core.sv` $\rightarrow$ **exit 0** (0 warning, 0 error).
-- **Simulasi Icarus Verilog (`iverilog -g2012 -Wall` + `vvp sim_core.vvp`):**
-  - `Vectors=40 | Checks Passed=271 | Failed=0`
-  - `OVERALL RESULT: PASS`
-  - `[COV] States : IDLE=1 LOAD_ACC=1 RELU=1 CLASSIFY=1 DONE=1`
-  - `[COV] Trans  : IDLE->LOAD=1 LOAD->RELU=1 RELU->CLS=1 CLS->DONE=1 DONE->LOAD=1 LOAD->IDLE(rst)=1`
-  - Waveform `waves.vcd` (**75.860 bytes**, durasi total **5956 ns**) berhasil dibuka di **GTKWave** (`%LOCALAPPDATA%\Programs\oss-cad-suite\bin\gtkwave.exe waves.vcd`).
-
-### B. Panduan Cepat Sinyal & Rentang Waktu Screenshot GTKWave
-Tambahkan sinyal dari `tb_int8_classifier_core` dan `dut` (*signed decimal* untuk `data_in`, `acc_reg`, `relu_reg`):
-- **Sinyal Kontrol & Output:** `clk`, `rst_n`, `start`, `valid_in`, `ready_in`, `busy`, `done`, `class_out[1:0]`
-- **Sinyal Internal DUT (`dut`):** `state_reg[2:0]`, `elem_cnt_reg[3:0]`, `acc_reg[15:0]`, `relu_reg[15:0]`
-- **Rentang Waktu Penting (`waves.vcd`):**
-  1. `0 – 230 ns` (`golden_vec_00`): Reset + `valid_in` liar di `IDLE` diabaikan, lalu siklus normal 12 clock (`IDLE -> LOAD_ACC -> RELU -> CLASSIFY -> DONE`).
-  2. `225 – 385 ns` (`golden_vec_01`): Restart langsung `DONE -> LOAD_ACC`, *bubble* `valid_in = 0`, dan akumulasi minimum `-1152` di-clamp ReLU ke `0` (`class_out = 0`).
-  3. `385 – 505 ns` (`golden_vec_02`): Akumulasi maksimum `+1143` $\rightarrow$ `class_out = 2`.
-  4. `5680 – 5956 ns`: *Spurious* `start` saat `LOAD_ACC`, reset asinkron di tengah `LOAD_ACC` (`5780 ns: LOAD_ACC -> IDLE`), dan pemulihan transaksi bersih.
-
-### C. Sintesis Awal & Estimasi Resource (Yosys 0.71+211)
-- **Sintesis Generik (`synth -top int8_classifier_core`):**
-  - Total: **231 cells** (40 Flip-Flops: `35 $_DFFE_PN0P_`, `1 $_DFFE_PN1P_`, `4 $_DFF_PN0_`; 191 gerbang kombinasional), **0 latches**.
-- **Estimasi Resource FPGA Xilinx (`synth_xilinx`, non-board):**
-  - **Core saja (`int8_classifier_core`):** `43` Flip-Flops (`42 FDCE + 1 FDPE`), `68` LUTs (`21 LUT2, 4 LUT3, 3 LUT4, 38 LUT5, 2 LUT6`), `7 CARRY4` (~`54` LCs), `0` BRAM, `0` DSP.
-  - **Wrapper + Core (`int8_classifier_fpga_wrapper`):** `107` Flip-Flops (`106 FDCE + 1 FDPE`), `127` LUTs (`55 LUT2, 7 LUT3, 7 LUT4, 52 LUT5, 6 LUT6`), `17 CARRY4`, `1 BUFG`, `12 IBUF`, `17 OBUF`.
-
-### D. Sinkronisasi Git & GitHub
-- Remote `origin` terarah ke `https://github.com/Bawakiller/apsisdig.git`.
-- File sementara (`sim_core.vvp`) telah dibersihkan, `waves.vcd` tetap tersimpan lokal (di-ignore `.gitignore`), dan seluruh pembaruan repo (`docs/kerangka_laporan_bab1_7.md`, `fpga/int8_classifier_fpga_wrapper.sv`, `tb/tb_int8_classifier_core.sv`, `librelane/LibreLane_Colab_INT8_Classifier.ipynb`, dan `PROGRESS.md`) di-commit & di-push ke branch `main`.
+- **Golden Model (`python tb/golden_model.py`):** 40 vektor (`Class 0=14`, `Class 1=15`, `Class 2=11`), mencakup batas `99/100/101`, `499/500/501`, `0`, `-1152`, `+1143`.
+- **Verilator Lint (`--lint-only -Wall`):** Core = **exit 0**, FPGA Wrapper = **exit 0**, Testbench = **exit 0**.
+- **Simulasi Icarus Verilog (`vvp`):** `Vectors=40 | Checks Passed=271 | Failed=0 | OVERALL RESULT: PASS`, seluruh 5 state & 6 transisi FSM tercakup, output `waves.vcd` (**75.860 bytes**, **5956 ns**).
+- **Estimasi Resource FPGA (`yosys synth_xilinx`):**
+  - Core saja: **43 FF** (`42 FDCE + 1 FDPE`), **68 LUT**, **7 CARRY4** (~`54` LCs), `0 BRAM`, `0 DSP`.
+  - Wrapper + Core: **107 FF**, **127 LUT**, **17 CARRY4**, `1 BUFG`, `12 IBUF`, `17 OBUF`.
 
 ---
 
-## 3. Langkah Berikutnya (Google Colab LibreLane -> Laporan Bab VI)
+## 3. Rekap Hasil Terukur — LibreLane ASIC (`sky130A`, Colab)
 
-1. **Ambil Screenshot GTKWave:** Gunakan jendela GTKWave yang sudah terbuka untuk mengambil 2 screenshot (transaksi normal + kasus tepi), simpan gambarnya (mis. ke `docs/img/`).
-2. **Jalankan LibreLane di Google Colab:**
-   - Buka Google Colab (Runtime CPU Linux standar) dan buka/upload `librelane/LibreLane_Colab_INT8_Classifier.ipynb` (atau clone dari `https://github.com/Bawakiller/apsisdig.git`).
-   - Jalankan Langkah 1 s.d. 6 hingga selesai.
-   - Ambil screenshot output **Langkah 5** (tabel metrik & Yosys/DRC/LVS) serta **Langkah 6** (`layout_preview.png` atau buka `.gds` dari `apsisdig_librelane_results.zip` di KLayout).
-3. **Penyelarasan ke Laporan Bab VI:**
-   - Kirimkan output teks Langkah 5 + screenshot/file hasil Colab, lalu seluruh angka (**cell count, FF, die/core area, utilization, Setup/Hold WNS & TNS, $F_{\max}$, power, wirelength, DRC/LVS**) akan diisikan ke **Tabel 6.2** dan **Tabel 6.3 (FPGA vs ASIC)** pada laporan Bab VI.
+Sumber: `LibreLane results/librelane/runs/colab_sky130/`
+
+| Kategori | Metrik | Nilai Terukur |
+| :--- | :--- | :--- |
+| **Yosys Synthesis** | Cells hasil sintesis awal | **246 cells** (`2885.27 um^2`): **40 FF** (`39 dfrtp_2 + 1 dfstp_2`, `36.43%` area), `15` inverter, `191` multi-input comb, **0 latch** |
+| **OpenROAD PnR** | Total Standard Cells pasca-PnR | **411 cells** (`3816.16 um^2`, bertambah oleh `16` clock buffer CTS + `56` timing repair buffer termasuk `17` hold buffer) |
+| **OpenROAD PnR** | Total Instance Fisik (+Tap/Fill) | **1163 instances** (`+93 tap_cell`, `+752 fill_cell`) |
+| **OpenROAD PnR** | Die Area / BBox | **9278.70 um^2** (`91.115 x 101.835 um`) |
+| **OpenROAD PnR** | Core Area & Utilization | **6313.56 um^2** — Utilisasi **60.44%** (`0.604439` di `metrics.json`) |
+| **Routing** | Total Wirelength & Vias | **7044 um** (`2236` single-cut vias), `0` routing DRC errors |
+| **OpenSTA (Worst)** | Target Clock Period | **10.0 ns** (`100 MHz`) |
+| **OpenSTA (Worst)** | Setup Worst Slack (`max_ss_100C_1v60`) | **+2.5780 ns** (`TNS = 0.0`, 0 setup violation; reg-to-reg worst = `+4.7857 ns`) |
+| **OpenSTA (Worst)** | Estimasi $F_{\max}$ (I/O-constrained) | **134.73 MHz** (typical `nom_tt_025C_1v80`: setup slack `+5.1959 ns` $\rightarrow$ ~`208.2 MHz`) |
+| **OpenSTA (Worst)** | Hold Worst Slack (`min_ff_n40C_1v95`) | **+0.1063 ns** (`TNS = 0.0`, 0 hold violation) |
+| **OpenSTA** | Max Cap / Max Slew | `0` cap violations; `32` slew warnings hanya di slow corner `ss_100C_1v60` (`0` di `tt` & `ff`) |
+| **OpenSTA Critical Path** | Startpoint $\rightarrow$ Endpoint | `data_in[7]` (bit tanda INT8) $\rightarrow$ `_442_` (`acc_reg` MSB, `dfrtp_2`) melalui `clkdlybuf4s25_1` + adder carry (`or2_2 -> a311oi_1 -> a21oi_2 -> o21bai_2 -> a31o_2 -> a2bb2o_2`) |
+| **Power (`nom_tt_025C_1v80`)** | Total Power (Internal / Switching / Leakage) | **0.4537 mW** (Clock **57.9%**, Sequential **35.8%**, Combinational **6.3%**; worst corner di `SUMMARY_REPORT.txt`: **0.5308 mW**) |
+| **Signoff** | Magic DRC / KLayout DRC / Netgen LVS / Antenna | **0 Magic DRC**, **0 KLayout DRC**, **0 LVS** (`322` devices, `332` nets *match uniquely*), **0 Antenna** |
+| **GDS Output** | File GDSII & Preview | `final/gds/int8_classifier_core.gds` (`~0.94 MB`), `final/render/int8_classifier_core.png`, `layout_preview.png` |
+
+---
+
+## 4. Apa Lagi yang Perlu Dikerjakan? (Checklist Menuju Final)
+
+1. **Ambil Screenshot GTKWave (Wajib untuk Bab VI):**
+   - Karena GTKWave GUI tidak bisa tampil saat dijalankan dari proses background agent, jalankan langsung dari **terminal PowerShell/VS Code Anda sendiri** di root repo:
+     ```powershell
+     $env:PATH = "$env:LOCALAPPDATA\Programs\oss-cad-suite\bin;$env:LOCALAPPDATA\Programs\oss-cad-suite\lib;$env:PATH"
+     gtkwave waves.vcd
+     ```
+   - Ambil 2 screenshot: `0–235 ns` (transaksi normal) dan `225–385 ns` / `5680–5956 ns` (kasus tepi: `valid_in` bubble, ReLU negatif, mid-reset, restart dari `DONE`).
+2. **Rapikan / Push Hasil LibreLane ke GitHub (jika ingin tersimpan di repo):**
+   - `LibreLane results` (total ~14,84 MB, file terbesar `2,2 MB`) bisa di-commit & push ke GitHub (atau pindahkan file final/log penting ke `librelane/results_colab_sky130/` agar sesuai struktur Slide 22).
+3. **Opsional Tambahan Nilai (Jika Ada Waktu — Slide 18 & 10):**
+   - *Simulasi Wrapper FPGA (`tb_fpga_wrapper.sv`):* Karena non-board, membuat 1 testbench mini khusus `int8_classifier_fpga_wrapper` (dengan `DEBOUNCE_CYCLES=4`) membuktikan jalur tombol+debouncer+7-segment juga teruji bersama core.
+   - *Bonus Cross-PDK (`gf180mcuD`):* Di Colab tinggal ganti `PDK_NAME = "gf180mcuD"` pada Langkah 4 jika ingin nilai ekstra *Cross-PDK Comparison* (Slide 18).
+4. **Tulis Laporan Akhir Bab I–VII & Slide Presentasi (W14–16):**
+   - Ikuti format Slide 23–25 di `docs/kerangka_laporan_bab1_7.md` (Times New Roman 12pt, 1.5 spasi, margin 4-3-3-3 cm, *Courier New* 10pt untuk kode HDL, min. 30 halaman tidak termasuk lampiran, plus *AI-Use Statement*).
+   - Masukkan gambar `final/render/int8_classifier_core.png` (atau screenshot KLayout dari `int8_classifier_core.gds`) + tabel analisis Yosys/OpenSTA/OpenROAD + tabel perbandingan **FPGA vs ASIC** ke Bab VI.
+   - Latihan presentasi per anggota tim (RTL Designer, Verification Engineer, Physical Designer) sesuai Slide 8 & 11.
