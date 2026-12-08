@@ -1,0 +1,20 @@
+Fitter Status : Successful - Wed Dec  9 00:44:06 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : int8_classifier_fpga_wrapper
+Top-level Entity Name : int8_classifier_fpga_wrapper
+Family : Cyclone V
+Device : 5CEBA2F17C6
+Timing Models : Final
+Logic utilization (in ALMs) : 55 / 9,430 ( < 1 % )
+Total registers : 135
+Total pins : 29 / 128 ( 23 % )
+Total virtual pins : 0
+Total block memory bits : 0 / 1,802,240 ( 0 % )
+Total RAM Blocks : 0 / 176 ( 0 % )
+Total DSP Blocks : 0 / 25 ( 0 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0 / 4 ( 0 % )
+Total DLLs : 0 / 4 ( 0 % )
