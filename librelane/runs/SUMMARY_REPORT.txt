@@ -1,0 +1,21 @@
+Total Standard Cells        : 411
+Total Cell Area (um^2)      : 3816.16
+Die Area (um^2)             : 9278.7
+Core Area (um^2)            : 6313.56
+Die BBox                    : 0.0 0.0 91.115 101.835
+Core Utilization (%)        : 0.604439
+Target Clock Period (ns)    : 10.0
+Setup WNS (ns)              : 2.5779645814420222
+Setup TNS (ns)              : 0
+Hold WNS (ns)               : 0.10634798898081413
+Hold TNS (ns)               : 0
+Estimasi Fmax               : 134.73 MHz
+Total Power (W)             : 0.0005307703977450728
+Internal Power (W)          : 0.0004150969034526497
+Switching Power (W)         : 0.0001156669677584432
+Leakage Power (W)           : 6.521662321290478e-09
+Total Wirelength (um)       : 7044
+Magic DRC Errors            : 0
+KLayout DRC Errors          : 0
+Netgen LVS Errors           : 0
+Antenna Violating Pins      : 0

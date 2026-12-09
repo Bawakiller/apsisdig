@@ -1,0 +1,225 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
+MACRO int8_classifier_core
+  CLASS BLOCK ;
+  FOREIGN int8_classifier_core ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 91.115 BY 101.835 ;
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met4 ;
+        RECT 24.340 10.640 25.940 90.000 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 30.030 85.560 31.630 ;
+    END
+  END VGND
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met4 ;
+        RECT 21.040 10.640 22.640 90.000 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 26.730 85.560 28.330 ;
+    END
+  END VPWR
+  PIN busy
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 90.515 24.520 91.115 25.120 ;
+    END
+  END busy
+  PIN class_out[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 90.515 35.400 91.115 36.000 ;
+    END
+  END class_out[0]
+  PIN class_out[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 90.515 25.880 91.115 26.480 ;
+    END
+  END class_out[1]
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.852000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 85.720 0.600 86.320 ;
+    END
+  END clk
+  PIN data_in[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 18.490 0.000 18.770 0.280 ;
+    END
+  END data_in[0]
+  PIN data_in[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 15.730 0.000 16.010 0.280 ;
+    END
+  END data_in[1]
+  PIN data_in[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 35.400 0.600 36.000 ;
+    END
+  END data_in[2]
+  PIN data_in[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 42.200 0.600 42.800 ;
+    END
+  END data_in[3]
+  PIN data_in[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 59.880 0.600 60.480 ;
+    END
+  END data_in[4]
+  PIN data_in[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 63.960 0.600 64.560 ;
+    END
+  END data_in[5]
+  PIN data_in[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 30.450 101.555 30.730 101.835 ;
+    END
+  END data_in[6]
+  PIN data_in[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 74.610 101.555 74.890 101.835 ;
+    END
+  END data_in[7]
+  PIN done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met2 ;
+        RECT 73.690 0.000 73.970 0.280 ;
+    END
+  END done
+  PIN ready_in
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met2 ;
+        RECT 52.530 0.000 52.810 0.280 ;
+    END
+  END ready_in
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 90.515 15.000 91.115 15.600 ;
+    END
+  END rst_n
+  PIN start
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 76.450 0.000 76.730 0.280 ;
+    END
+  END start
+  PIN valid_in
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met2 ;
+        RECT 53.450 0.000 53.730 0.280 ;
+    END
+  END valid_in
+  OBS
+      LAYER nwell ;
+        RECT 5.330 10.795 85.750 89.950 ;
+      LAYER li1 ;
+        RECT 5.520 10.795 85.560 89.845 ;
+      LAYER met1 ;
+        RECT 2.830 10.640 85.560 90.000 ;
+      LAYER met2 ;
+        RECT 2.850 101.275 30.170 101.555 ;
+        RECT 31.010 101.275 74.330 101.555 ;
+        RECT 75.170 101.275 84.550 101.555 ;
+        RECT 2.850 0.560 84.550 101.275 ;
+        RECT 2.850 0.280 15.450 0.560 ;
+        RECT 16.290 0.280 18.210 0.560 ;
+        RECT 19.050 0.280 52.250 0.560 ;
+        RECT 53.090 0.280 53.170 0.560 ;
+        RECT 54.010 0.280 73.410 0.560 ;
+        RECT 74.250 0.280 76.170 0.560 ;
+        RECT 77.010 0.280 84.550 0.560 ;
+      LAYER met3 ;
+        RECT 0.600 86.720 90.515 89.925 ;
+        RECT 1.000 85.320 90.515 86.720 ;
+        RECT 0.600 64.960 90.515 85.320 ;
+        RECT 1.000 63.560 90.515 64.960 ;
+        RECT 0.600 60.880 90.515 63.560 ;
+        RECT 1.000 59.480 90.515 60.880 ;
+        RECT 0.600 43.200 90.515 59.480 ;
+        RECT 1.000 41.800 90.515 43.200 ;
+        RECT 0.600 36.400 90.515 41.800 ;
+        RECT 1.000 35.000 90.115 36.400 ;
+        RECT 0.600 26.880 90.515 35.000 ;
+        RECT 0.600 24.120 90.115 26.880 ;
+        RECT 0.600 16.000 90.515 24.120 ;
+        RECT 0.600 14.600 90.115 16.000 ;
+        RECT 0.600 10.715 90.515 14.600 ;
+  END
+END int8_classifier_core
+END LIBRARY
+
