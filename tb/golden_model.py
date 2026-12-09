@@ -1,5 +1,21 @@
 #!/usr/bin/env python3
+"""
+Golden Reference Model for `int8_classifier_core`
+Course  : Aplikasi Sistem Digital (ACK3DAB3)
+Project : Perancangan Portable Core INT8 Classifier Berbasis FSM
 
+This script implements the bit-accurate reference model of the 3x3 INT8
+classifier core and exports test vectors for SystemVerilog simulation.
+
+Mathematical Specification (must match `src/int8_classifier_core.sv` 100%):
+  1. Input      : 9 signed 8-bit integers (range: -128 .. +127)
+  2. Accumulate : sum_val = sum(matrix_3x3) in signed 16-bit precision
+  3. ReLU       : relu_val = max(0, sum_val)
+  4. Classify   :
+       - Class 0 : relu_val < THRESH_1           (default: 0 .. 99)
+       - Class 1 : THRESH_1 <= relu_val < THRESH_2 (default: 100 .. 499)
+       - Class 2 : relu_val >= THRESH_2          (default: 500 .. 1143)
+"""
 
 from __future__ import annotations
 
