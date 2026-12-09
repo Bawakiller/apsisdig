@@ -1,0 +1,62 @@
+[*]
+[*] GTKWave Analyzer v4.0.0-prealpha (e40ba79) (w)1999-2022 BSI
+[*] Wed Dec 09 13:20:57 2026
+[*]
+[dumpfile] "C:\apsisdig\tb\waves.vcd"
+[dumpfile_mtime] "Wed Dec 09 12:51:19 2026"
+[dumpfile_size] 75860
+[savefile] "C:\apsisdig\tb\waves_view.gtkw"
+[timestart] 0
+[size] 960 1043
+[pos] -1 -1
+*-19.615061 5956000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[markername] AA
+[markername] BB
+[markername] CC
+[markername] DD
+[markername] EE
+[markername] FF
+[markername] GG
+[markername] HH
+[markername] II
+[markername] JJ
+[markername] KK
+[markername] LL
+[markername] MM
+[markername] NN
+[markername] OO
+[markername] PP
+[markername] QQ
+[markername] RR
+[markername] SS
+[markername] TT
+[markername] UU
+[markername] VV
+[markername] WW
+[markername] XX
+[markername] YY
+[markername] ZZ
+[treeopen] tb_int8_classifier_core.
+[sst_width] 40
+[signals_width] 188
+[sst_expanded] 0
+[sst_vpaned_height] 302
+@28
+tb_int8_classifier_core.dut.clk
+tb_int8_classifier_core.dut.rst_n
+tb_int8_classifier_core.dut.start
+tb_int8_classifier_core.dut.valid_in
+tb_int8_classifier_core.dut.ready_in
+@420
+tb_int8_classifier_core.dut.data_in[7:0]
+@28
+tb_int8_classifier_core.dut.state_reg[2:0]
+@24
+tb_int8_classifier_core.dut.acc_reg[15:0]
+@28
+tb_int8_classifier_core.dut.busy
+tb_int8_classifier_core.dut.done
+@29
+tb_int8_classifier_core.dut.class_out[1:0]
+[pattern_trace] 1
+[pattern_trace] 0
