@@ -1,25 +1,6 @@
-// =============================================================================
-// Module      : int8_classifier_fpga_wrapper
-// Project     : Perancangan Portable Core INT8 Classifier Berbasis FSM
-// Course      : Aplikasi Sistem Digital (ACK3DAB3)
-// Description :
-//   Board-level FPGA wrapper that instantiates the portable
-//   `int8_classifier_core` without modifying the core RTL or its port interface.
-//
-//   All board-specific logic lives here:
-//     - Clock / PLL placeholder (e.g., Xilinx MMCM / Intel ALTPLL / Gowin rPLL)
-//     - Reset synchronizer for external pushbutton reset
-//     - 2-FF input synchronizers and rising-edge detectors for board buttons
-//     - DIP switch mapping to signed INT8 `data_in`
-//     - Status LEDs and 7-segment display decoder for `class_out`
-//
-//   Target Board Adaptation Notes:
-//     - Adjust `CLK_FREQ_HZ` and `DEBOUNCE_CYCLES` to match your board oscillator
-//       (e.g., 100 MHz on Digilent Basys-3 / Arty A7, 50 MHz on Terasic DE10-Lite,
-//       or 27 MHz on Sipeed Tang Nano 9K).
-//     - Adjust 7-segment polarity (`seg_n`, `an_n`) if your board uses
-//       common-cathode instead of common-anode displays.
-// =============================================================================
+// Module : int8_classifier_fpga_wrapper
+// Desc   : Board-level FPGA wrapper for int8_classifier_core.
+//          Contains reset/input 2-FF sync, debouncer, LEDs, and 7-seg decoder.
 
 `timescale 1ns/1ps
 

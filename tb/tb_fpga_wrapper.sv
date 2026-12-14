@@ -1,19 +1,5 @@
-// =============================================================================
-// Testbench   : tb_fpga_wrapper
-// DUT         : int8_classifier_fpga_wrapper (wrapping int8_classifier_core)
-// Course      : Aplikasi Sistem Digital (ACK3DAB3)
-// Description :
-//   Self-checking non-board testbench for `int8_classifier_fpga_wrapper` with
-//   `DEBOUNCE_CYCLES = 4` for fast RTL simulation.
-//   Verifies:
-//     1. Active-low reset synchronization (`btn_rst_n` -> `sys_rst_n`) and
-//        default 7-segment display (`'-'`).
-//     2. Contact bounce rejection on `btn_start` and `btn_valid` (< 4 cycles).
-//     3. Serial entry of 9 signed INT8 elements via `sw_data` + `btn_valid`.
-//     4. `led_ready_in`, `led_busy`, `led_done`, `led_class`, and 7-segment
-//        cathode (`seg_n`) / anode (`an_n`) decoding across Class 1, Class 0
-//        (negative sum -> ReLU clamp), and Class 2.
-// =============================================================================
+// Testbench : tb_fpga_wrapper
+// Desc      : Self-checking TB for int8_classifier_fpga_wrapper (DEBOUNCE_CYCLES=4).
 
 `timescale 1ns/1ps
 

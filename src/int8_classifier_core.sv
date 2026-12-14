@@ -1,27 +1,6 @@
-// =============================================================================
-// Module      : int8_classifier_core
-// Project     : Perancangan Portable Core INT8 Classifier Berbasis FSM
-// Course      : Aplikasi Sistem Digital (ACK3DAB3)
-// Description :
-//   Portable, vendor-independent SystemVerilog core for 3x3 INT8 matrix
-//   classification using an explicit Control Path (FSM) and Datapath split.
-//
-//   Operation Flow:
-//     1. IDLE     : Wait for `start` pulse.
-//     2. LOAD_ACC : Accept 9 signed INT8 elements (`data_in` when `valid_in`
-//                   and `ready_in` are high) and accumulate into a 16-bit
-//                   signed accumulator.
-//     3. RELU     : Apply ReLU (clamp negative accumulator sum to 0).
-//     4. CLASSIFY : Map ReLU output to 3 classes using THRESH_1 and THRESH_2:
-//                     - Class 0 (2'd0): relu_out < THRESH_1
-//                     - Class 1 (2'd1): THRESH_1 <= relu_out < THRESH_2
-//                     - Class 2 (2'd2): relu_out >= THRESH_2
-//     5. DONE     : Assert `done` and hold `class_out` until next `start`.
-//
-//   Portability Constraints:
-//     - Pure synthesizable SystemVerilog (no SRAM macros, PLLs, I/O pads,
-//       hardcoded NN weight memories, or vendor primitives).
-// =============================================================================
+// Module : int8_classifier_core
+// Desc   : Portable 3x3 INT8 classifier core (FSM Control Path + Datapath).
+//          IDLE -> LOAD_ACC (9x INT8) -> RELU -> CLASSIFY (3 classes) -> DONE.
 
 `timescale 1ns/1ps
 
